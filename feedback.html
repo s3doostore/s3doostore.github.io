@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f2447">
+<title>قيّم تجربتك | S3DOO Store</title>
+<meta name="description" content="رأيك يهمنا - قيّم تجربتك مع S3DOO Store في دقيقة واحدة">
+<link rel="icon" type="image/jpeg" href="img/a7be2f5842aa.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',Tahoma,'Noto Sans Arabic',Arial,sans-serif;background:linear-gradient(180deg,#e8f0fe 0%,#f6faff 55%,#ffffff 100%);min-height:100vh;color:#0e1220;padding:18px}
+.wrap{max-width:480px;margin:0 auto}
+.head{text-align:center;padding:18px 0 8px}
+.head img{width:76px;height:76px;border-radius:22px;box-shadow:0 6px 18px rgba(11,61,145,.18)}
+.head h1{font-size:1.35rem;font-weight:900;color:#0b3d91;margin-top:10px}
+.head p{color:#5a6478;font-size:.92rem;font-weight:600;margin-top:2px}
+.card{background:#fff;border:1px solid #dde3ee;border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 8px 24px rgba(11,61,145,.06)}
+.q{font-weight:800;font-size:1.02rem;margin-bottom:12px}
+.ratings{display:flex;gap:10px}
+.rate{flex:1;border:2px solid #dde3ee;background:#f8fbff;border-radius:16px;padding:14px 6px;cursor:pointer;text-align:center;transition:.15s;font-family:inherit}
+.rate .em{font-size:2rem;display:block}
+.rate .tx{font-weight:800;font-size:.95rem;margin-top:4px;color:#1f3b63}
+.rate.sel{border-color:#0b3d91;background:#e8f0fe;box-shadow:0 4px 14px rgba(11,61,145,.15)}
+label.f{display:block;font-weight:800;font-size:.9rem;margin:14px 0 6px;color:#1f3b63}
+label.f small{font-weight:600;color:#6b7280}
+input,textarea{width:100%;border:1px solid #cfd8ea;border-radius:12px;padding:11px 12px;font-family:inherit;font-size:.95rem;background:#fbfdff}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid #7db4f0;border-color:#0b3d91}
+.btn{display:block;width:100%;margin-top:18px;background:#0b3d91;color:#fff;border:none;border-radius:14px;padding:14px;font-family:inherit;font-size:1.05rem;font-weight:900;cursor:pointer;transition:.15s}
+.btn:disabled{opacity:.55;cursor:default}
+.wa{display:block;text-align:center;margin-top:12px;color:#128c4a;font-weight:800;font-size:.92rem;text-decoration:none}
+.wa:hover{text-decoration:underline}
+.thanks{text-align:center;padding:34px 10px}
+.thanks .big{font-size:3rem}
+.thanks h2{color:#0b3d91;font-weight:900;margin:8px 0 4px}
+.thanks p{color:#5a6478;font-weight:600;font-size:.92rem}
+.thanks a{display:inline-block;margin-top:16px;background:#0b3d91;color:#fff;text-decoration:none;padding:12px 26px;border-radius:14px;font-weight:900}
+.foot{text-align:center;color:#6b7280;font-size:.78rem;font-weight:600;margin:20px 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <img src="img/a7be2f5842aa.jpg" alt="S3DOO Store logo">
+    <h1>قيّم تجربتك مع S3DOO Store 💙</h1>
+    <p>دقيقة واحدة من وقتك بتساعدنا نتحسن</p>
+  </div>
+
+  <div class="card" id="fview">
+    <div class="q">إزاي كانت تجربتك معانا؟</div>
+    <div class="ratings">
+      <button type="button" class="rate" data-r="satisfied" data-ar="راضي" onclick="pick(this)"><span class="em">😍</span><span class="tx">راضي</span></button>
+      <button type="button" class="rate" data-r="neutral" data-ar="عادي" onclick="pick(this)"><span class="em">🙂</span><span class="tx">عادي</span></button>
+      <button type="button" class="rate" data-r="dissatisfied" data-ar="مش راضي" onclick="pick(this)"><span class="em">😞</span><span class="tx">مش راضي</span></button>
+    </div>
+
+    <label class="f">رقم الطلب <small>(اختياري)</small></label>
+    <input id="ford" inputmode="numeric" maxlength="8" placeholder="مثال: 123456">
+
+    <label class="f">عايز تقولنا حاجة؟ <small>(اختياري)</small></label>
+    <textarea id="fcmt" maxlength="500" placeholder="إيه اللي عجبك؟ إيه اللي نقدر نحسنه؟"></textarea>
+
+    <button class="btn" id="fgo" onclick="sendFb()">إرسال التقييم ✅</button>
+    <a class="wa" id="walink" href="#" target="_blank" rel="noopener">أو ابعت رأيك على واتساب 💬</a>
+  </div>
+
+  <div class="card thanks" id="tview" style="display:none">
+    <div class="big">💙</div>
+    <h2>شكرًا لوقتك!</h2>
+    <p>تقييمك وصلنا، ورأيك بيفرق معانا فعلًا.</p>
+    <a href="https://s3doostore.surge.sh/">ارجع للمتجر 🛒</a>
+  </div>
+
+  <div class="foot">S3DOO Store - إكسسوارات موبايل أصلية في برج العرب وجامعة E-JUST</div>
+</div>
+
+<script>
+var FEEDBACK_ENDPOINT="https://script.google.com/macros/s/AKfycbwCdIHXWjDCmlF5N_G9uxDQChXB02rweegRY11vQg8Fv7mBYJ3qbanN76gSZ61AgLAV/exec";
+var STORE_WA="201288021721";
+var RATING=null,RATING_AR='';
+
+// prefill order number from ?order=
+try{var q=new URLSearchParams(location.search).get('order');if(q)document.getElementById('ford').value=q.replace(/\D/g,'').slice(0,8);}catch(e){}
+
+function pick(b){
+  document.querySelectorAll('.rate').forEach(function(x){x.classList.remove('sel');});
+  b.classList.add('sel');
+  RATING=b.getAttribute('data-r');RATING_AR=b.getAttribute('data-ar');
+  var t='تقييمي لـ S3DOO Store: '+RATING_AR+' '+b.querySelector('.em').textContent;
+  var o=document.getElementById('ford').value.trim();if(o)t+='\nرقم الطلب: '+o;
+  document.getElementById('walink').href='https://wa.me/'+STORE_WA+'?text='+encodeURIComponent(t);
+}
+
+function sendFb(){
+  if(!RATING){alert('اختار تقييمك الأول من التلات اختيارات فوق 😊');return;}
+  var btn=document.getElementById('fgo');btn.disabled=true;btn.textContent='بيتم الإرسال...';
+  var payload={
+    type:'feedback',
+    rating:RATING,
+    rating_ar:RATING_AR,
+    order:document.getElementById('ford').value.trim(),
+    comment:document.getElementById('fcmt').value.trim(),
+    time:new Date().toLocaleString('en-GB',{timeZone:'Africa/Cairo'}),
+    source:'feedback.html'
+  };
+  try{
+    fetch(FEEDBACK_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(function(){});
+  }catch(e){}
+  setTimeout(function(){
+    document.getElementById('fview').style.display='none';
+    document.getElementById('tview').style.display='block';
+    window.scrollTo(0,0);
+  },600);
+}
+</script>
+<script>
+/* anonymous analytics for the feedback page - same evb envelope as the store, no personal data */
+(function(){
+try{
+if(location.protocol==='file:')return;
+var qs=location.search||'';
+if(/[?&]nostat=1/.test(qs))localStorage.setItem('s3_nostat','1');
+if(/[?&]nostat=0/.test(qs))localStorage.removeItem('s3_nostat');
+if(localStorage.getItem('s3_nostat')==='1')return;
+var sid;try{sid=sessionStorage.getItem('s3_sid');if(!sid){sid=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-3);sessionStorage.setItem('s3_sid',sid);}}catch(e){sid='x'+Math.random().toString(36).slice(2,8);}
+var ref='';try{ref=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';if(ref===location.hostname)ref='';}catch(e){}
+var dev=(window.innerWidth<700)?'m':'d';
+var t0=Date.now();
+function ev(e,d){try{fetch(FEEDBACK_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'evb',sid:sid,dev:dev,ref:ref,v:'n',pg:'feedback',ev:[{e:String(e).slice(0,16),d:String(d==null?'':d).slice(0,80),t:Date.now()}]})}).catch(function(){});}catch(x){}}
+ev('pv','feedback');
+var _pick=window.pick;
+if(typeof _pick==='function'){window.pick=function(b){try{ev('rate_pick',b.getAttribute('data-r'));}catch(x){}return _pick.apply(this,arguments);};}
+var _send=window.sendFb;
+if(typeof _send==='function'){window.sendFb=function(){try{if(window.RATING)ev('rate_submit',window.RATING);else ev('rate_fail','no_rating');}catch(x){}return _send.apply(this,arguments);};}
+window.addEventListener('error',function(e){try{ev('jserr',String(e.message||'err').slice(0,80));}catch(x){}});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){try{ev('end','s='+Math.round((Date.now()-t0)/1000));}catch(x){}}});
+}catch(e){}
+})();
+</script>
+</body>
+</html>
