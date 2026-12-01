@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://s3doostore.surge.sh/sitemap.xml
+Sitemap: https://s3doostore.github.io/sitemap.xml
