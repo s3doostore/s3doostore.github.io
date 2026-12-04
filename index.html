@@ -1948,7 +1948,8 @@ body.inco .tbtn{padding:4px 6px;font-size:.7rem}
 var ORDER_ENDPOINT="https://script.google.com/macros/s/AKfycbwCdIHXWjDCmlF5N_G9uxDQChXB02rweegRY11vQg8Fv7mBYJ3qbanN76gSZ61AgLAV/exec";
 var WA="201288021721",PIN="s3doo123",FB="https://www.facebook.com/share/19XQP9RaUJ/";
 var DATA=JSON.parse(document.getElementById('store-data').textContent);
-try{var s=localStorage.getItem('s3doo_data_v2');if(s)DATA=JSON.parse(s);}catch(e){}
+var DV="2026-12-05a";
+try{var s=localStorage.getItem('s3doo_data_v2');var lv=localStorage.getItem('s3doo_data_ver');if(s&&lv===DV){DATA=JSON.parse(s);}else{localStorage.setItem('s3doo_data_v2',JSON.stringify(DATA));localStorage.setItem('s3doo_data_ver',DV);}}catch(e){}
 var GOVS=["Alexandria","Cairo","Giza","Qalyubia","Beheira","Matrouh","Kafr El Sheikh","Dakahlia","Gharbia","Monufia","Sharqia","Damietta","Port Said","Ismailia","Suez","Faiyum","Beni Suef","Minya","Asyut","Sohag","Qena","Luxor","Aswan","Red Sea","North Sinai","South Sinai","New Valley"];
 var CART=[],ORDERS=[],editMode=false,curCat=-1,curItem=-1,pendingImg=null,qCi=-1,qIi=-1,qQty=1;
 try{CART=JSON.parse(localStorage.getItem('s3doo_cart')||'[]');}catch(e){}
@@ -2215,7 +2216,7 @@ function askCase(){
   window.open(walink(t),'_blank');
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function persist(){try{localStorage.setItem('s3doo_data_v2',JSON.stringify(DATA));}catch(e){}document.getElementById('store-data').textContent=JSON.stringify(DATA);}
+function persist(){try{localStorage.setItem('s3doo_data_ver',DV);localStorage.setItem('s3doo_data_v2',JSON.stringify(DATA));}catch(e){}document.getElementById('store-data').textContent=JSON.stringify(DATA);}
 function saveCart(){try{localStorage.setItem('s3doo_cart',JSON.stringify(CART));}catch(e){}updBadge();}
 function saveOrders(){try{localStorage.setItem('s3doo_orders',JSON.stringify(ORDERS));}catch(e){}}
 function updBadge(){var n=CART.reduce(function(a,c){return a+c.q;},0);document.getElementById('cbadge').textContent=n;sbUpd();}
