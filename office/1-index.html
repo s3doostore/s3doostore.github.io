@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf3fb">
+<title>مقر S3DOO — مكتب ثلاثي الأبعاد</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">S3</div>
+      <div class="brand-text">
+        <strong id="brand-name">S3DOO Store</strong>
+        <span id="brand-sub">المقر الافتراضي</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="save-state" class="save-state" title="حالة الحفظ">لسه بيتحمّل…</span>
+      <button type="button" class="btn ghost" data-action="toggle-mode" id="mode-btn">الوضع 2D</button>
+      <button type="button" class="btn" data-action="open-view" data-view="settings">الإعدادات</button>
+    </div>
+  </header>
+
+  <nav class="chips" aria-label="تنقل سريع">
+    <button type="button" class="chip" data-action="goto" data-target="reception">الاستقبال</button>
+    <button type="button" class="chip" data-action="goto" data-target="desks">الأقسام</button>
+    <button type="button" class="chip" data-action="goto" data-target="meeting">غرفة الاجتماعات</button>
+    <button type="button" class="chip" data-action="goto" data-target="board">لوحة المهام</button>
+    <span class="chip-sep" aria-hidden="true"></span>
+    <button type="button" class="chip" data-action="open-view" data-view="board">المهام</button>
+    <button type="button" class="chip" data-action="open-view" data-view="team">الفريق</button>
+    <button type="button" class="chip" data-action="open-view" data-view="today">لوحة اليوم <b id="today-badge" class="badge">0</b></button>
+    <button type="button" class="chip" data-action="open-view" data-view="leads" id="leads-chip">العملاء المحتملين</button>
+  </nav>
+
+  <p class="hint" id="hint">اسحب لتدوير المكتب، واضغط على أي شخص أو قسم. كل التعديلات بتتحفظ لوحدها.</p>
+
+  <div id="view-root" class="view-root" hidden></div>
+  <aside id="drawer" class="drawer" hidden></aside>
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" hidden></div>
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
