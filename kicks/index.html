@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KICKS — كوتشي كفر الدوار</title>
+<meta name="description" content="KICKS: موديلات كوتشي جديدة في كفر الدوار. اختار مقاسك واطلب على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+<style>
+:root { --pad: 20px; }
+html, body { margin: 0; min-height: 100%; background: #fff; }
+body { -webkit-text-size-adjust: 100%; }
+.k-page {
+    --k-ink: #141414;
+    --k-muted: #6f6862;
+    --k-line: #e7e2dc;
+    --k-sand: #f4f1ec;
+    --k-accent: #ff4a17;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 var(--pad) 40px;
+    font-family: "Cairo", system-ui, "Segoe UI", Tahoma, sans-serif;
+    color: var(--k-ink);
+    font-size: 15px;
+    line-height: 1.7;
+}
+.k-page * { box-sizing: border-box; }
+.k-page h1, .k-page h2, .k-page h3 { margin: 0; font-weight: 900; letter-spacing: -0.01em; line-height: 1.15; }
+.k-page p { margin: 0; }
+.k-page a { color: inherit; text-decoration: none; }
+.k-page img { max-width: 100%; }
+
+/* top bar */
+.k-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0 16px; }
+.k-logo { display: inline-flex; align-items: baseline; gap: 8px; font-weight: 600; font-size: 20px; letter-spacing: 0.16em; }
+.k-logo i { font-style: normal; font-weight: 700; font-size: 15px; letter-spacing: 0; color: var(--k-muted); }
+
+/* buttons */
+.k-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 1px solid transparent; transition: transform .12s ease, background .12s ease; }
+.k-btn:active { transform: scale(0.985); }
+.k-page .k-btn-solid { background: var(--k-ink); color: #fff; }
+.k-page .k-btn-solid:hover { background: var(--k-accent); color: #fff; }
+.k-page .k-btn-ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.55); }
+.k-page .k-btn-line { border-color: var(--k-line); color: var(--k-ink); background: #fff; }
+.k-btn-small { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.k-btn-block { width: 100%; margin-top: 12px; }
+
+/* hero */
+.k-hero { position: relative; margin: 0 calc(-1 * var(--pad)); overflow: hidden; background: #dcdcd8; }
+.k-hero img { display: block; width: 100%; height: 420px; object-fit: cover; object-position: 55% 50%; }
+.k-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,8,6,.82) 0%, rgba(10,8,6,.45) 42%, rgba(10,8,6,.08) 72%, rgba(10,8,6,0) 100%); }
+.k-hero-body { position: absolute; inset: auto 0 0 0; padding: 22px 22px 24px; color: #fff; z-index: 1; }
+.k-demo { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 2; display: inline-block; padding: 5px 11px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(20,20,20,.28); color: #fff; font-size: 11px; letter-spacing: .1em; }
+.k-hero h1 { font-size: 34px; line-height: 1.1; }
+.k-hero p { margin-top: 10px; max-width: 30ch; color: rgba(255,255,255,.9); font-size: 14px; line-height: 1.6; }
+.k-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.k-page .k-cta .k-btn-solid { background: #fff; color: var(--k-ink); }
+.k-page .k-cta .k-btn-solid:hover { background: var(--k-accent); color: #fff; }
+
+/* strip */
+.k-strip { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 calc(-1 * var(--pad)); padding: 12px 22px; list-style: none; background: var(--k-ink); color: #fff; font-size: 12px; letter-spacing: .02em; }
+.k-strip li { position: relative; padding-inline-start: 14px; }
+.k-strip li::before { content: ""; position: absolute; inset-inline-start: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--k-accent); }
+
+/* sections */
+.k-sec { padding: 34px 0 8px; }
+.k-sec-head h2 { font-size: 26px; }
+.k-sec-head p { margin-top: 6px; color: var(--k-muted); font-size: 14px; }
+
+/* product grid */
+.k-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 20px; }
+.k-card { border: 1px solid var(--k-line); border-radius: 18px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.k-shot { position: relative; background: var(--k-sand); }
+.k-shot img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.k-tag { position: absolute; inset-inline-start: 12px; top: 12px; padding: 5px 10px; border-radius: 999px; background: var(--k-ink); color: #fff; font-size: 11px; font-weight: 700; }
+.k-card-body { padding: 14px 14px 16px; display: flex; flex-direction: column; }
+.k-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.k-card-head h3 { font-size: 17px; }
+.k-price { font-weight: 700; font-size: 15px; white-space: nowrap; color: var(--k-accent); }
+.k-card-sub { margin-top: 2px; color: var(--k-muted); font-size: 13px; }
+.k-sizes { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 12px; }
+.k-size { min-width: 0; min-height: 42px; padding: 0; border-radius: 10px; border: 1px solid var(--k-line); background: #fff; color: var(--k-ink); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.k-size:hover { border-color: #b9b1a9; }
+.k-size.is-on { background: var(--k-ink); border-color: var(--k-ink); color: #fff; }
+
+/* lifestyle */
+.k-life { margin: 34px calc(-1 * var(--pad)) 0; overflow: hidden; background: #cfe3f2; }
+.k-life img { display: block; width: 100%; height: 340px; object-fit: cover; object-position: 50% 32%; }
+.k-life-body { padding: 18px 22px 20px; color: #10202c; background: #fff; border-bottom: 1px solid var(--k-line); }
+.k-life-body h2 { font-size: 24px; }
+.k-life-body p { margin-top: 6px; max-width: 46ch; font-size: 14px; }
+
+/* steps */
+.k-steps { list-style: none; counter-reset: k; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+.k-steps li { counter-increment: k; position: relative; padding: 14px 16px; padding-inline-start: 52px; border: 1px solid var(--k-line); border-radius: 14px; }
+.k-steps li::before { content: counter(k); position: absolute; inset-inline-start: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--k-ink); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.k-steps b { display: block; font-size: 15px; }
+.k-steps span { display: block; color: var(--k-muted); font-size: 13px; }
+
+/* contact */
+.k-contact { margin: 34px calc(-1 * var(--pad)) 0; padding: 28px 24px; background: var(--k-ink); color: #fff; }
+.k-contact h2 { font-size: 24px; }
+.k-phone { margin-top: 8px; font-size: 30px; font-weight: 900; letter-spacing: .02em; }
+.k-contact p + p { margin-top: 8px; color: rgba(255,255,255,.75); font-size: 14px; }
+.k-page .k-contact .k-btn { margin-top: 18px; background: #fff; color: var(--k-ink); }
+.k-page .k-contact .k-btn:hover { background: var(--k-accent); color: #fff; }
+
+/* foot */
+.k-foot { padding: 24px 0 4px; }
+.k-note { color: var(--k-muted); font-size: 12.5px; line-height: 1.7; }
+.k-note b { color: var(--k-ink); }
+.k-credit { margin-top: 10px; color: var(--k-muted); font-size: 12.5px; }
+
+@media (min-width: 640px) {
+    .k-grid { grid-template-columns: repeat(2, 1fr); }
+    .k-hero h1 { font-size: 42px; }
+}
+
+@media (min-width: 768px) {
+    .k-page { --pad: 36px; }
+    .k-strip { padding: 12px 34px; }
+    .k-hero img { height: 500px; }
+    .k-hero-body { padding: 30px 34px 34px; }
+    .k-hero h1 { font-size: 52px; }
+    .k-hero p { font-size: 15px; }
+    .k-life img { height: 420px; }
+    .k-life-body { padding: 24px 34px 26px; }
+    .k-contact { padding: 34px 36px; }
+    .k-steps { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 900px) {
+    .k-grid { grid-template-columns: repeat(3, 1fr); }
+    .k-sec { padding-top: 44px; }
+    .k-sec-head h2 { font-size: 30px; }
+    .k-hero h1 { font-size: 60px; }
+}
+</style>
+</head>
+<body>
+<div class="k-page">
+
+    <div class="k-top">
+        <span class="k-logo">KICKS<i>كوتشي</i></span>
+        <a class="k-btn k-btn-line k-btn-small" href="https://wa.me/201288021721" target="_blank" rel="noopener">واتساب</a>
+    </div>
+
+    <section class="k-hero">
+        <img src="hero.jpg" alt="سنيكرز أبيض بلمسة برتقالي على خلفية فاتحة">
+        <span class="k-demo">نسخة تجريبية DEMO</span>
+        <div class="k-hero-body">
+            <h1>كوتشي جديد<br>وصل كفر الدوار</h1>
+            <p>موديلات أوريجينال، مقاسات من 39 لـ 45، وتوصيل لباب البيت في نفس اليوم.</p>
+            <div class="k-cta">
+                <a class="k-btn k-btn-solid" href="https://wa.me/201288021721" target="_blank" rel="noopener">اطلب على واتساب</a>
+                <a class="k-btn k-btn-ghost" href="#models">شوف الموديلات</a>
+            </div>
+        </div>
+    </section>
+
+    <ul class="k-strip">
+        <li>أوريجينال 100%</li>
+        <li>توصيل نفس اليوم</li>
+        <li>استبدال خلال 3 أيام</li>
+        <li>الدفع عند الاستلام</li>
+    </ul>
+
+    <section class="k-sec" id="models">
+        <div class="k-sec-head">
+            <h2>الموديلات</h2>
+            <p>6 موديلات متاحة دلوقتي. اختار مقاسك واضغط اطلب.</p>
+        </div>
+        <div class="k-grid">
+
+            <article class="k-card" data-name="أورنج لايت">
+                <div class="k-shot">
+                    <img src="p1.jpg" alt="سنيكرز أبيض بلمسة برتقالي على خلفية فاتحة" loading="lazy">
+                    <span class="k-tag">الأكثر طلبًا</span>
+                </div>
+                <div class="k-card-body">
+                    <div class="k-card-head"><h3>أورنج لايت</h3><span class="k-price">1,450 ج</span></div>
+                    <p class="k-card-sub">سنيكرز رياضي بشبك خفيف</p>
+                    <div class="k-sizes" role="group" aria-label="المقاسات المتاحة لموديل أورنج لايت">
+                        <button type="button" class="k-size" data-size="39" aria-pressed="false">39</button>
+                        <button type="button" class="k-size" data-size="40" aria-pressed="false">40</button>
+                        <button type="button" class="k-size" data-size="41" aria-pressed="false">41</button>
+                        <button type="button" class="k-size" data-size="42" aria-pressed="false">42</button>
+                        <button type="button" class="k-size" data-size="43" aria-pressed="false">43</button>
+                        <button type="button" class="k-size" data-size="44" aria-pressed="false">44</button>
+                        <button type="button" class="k-size" data-size="45" aria-pressed="false">45</button>
+                    </div>
+                    <a class="k-btn k-btn-solid k-btn-block k-order" href="https://wa.me/201288021721" target="_blank" rel="noopener">اطلب على واتساب</a>
+                </div>
+            </article>
+
+            <article class="k-card" data-name="وايت كلاسيك">
+                <div class="k-shot">
+                    <img src="p2.jpg" alt="سنيكرز أبيض سادة على خلفية سودا" loading="lazy">
+                </div>
+                <div class="k-card-body">
+                    <div class="k-card-head"><h3>وايت كلاسيك</h3><span class="k-price">1,250 ج</span></div>
+                    <p class="k-card-sub">جلد طبيعي، يلبس كل يوم</p>
+                    <div class="k-sizes" role="group" aria-label="المقاسات المتاحة لموديل وايت كلاسيك">
+                        <button type="button" class="k-size" data-size="39" aria-pressed="false">39</button>
+                        <button type="button" class="k-size" data-size="40" aria-pressed="false">40</button>
+                        <button type="button" class="k-size" data-size="41" aria-pressed="false">41</button>
+                        <button type="button" class="k-size" data-size="42" aria-pressed="false">42</button>
+                        <button type="button" class="k-size" data-size="43" aria-pressed="false">43</button>
+                        <button type="button" class="k-size" data-size="44" aria-pressed="false">44</button>
+                        <button type="button" class="k-size" data-size="45" aria-pressed="false">45</button>
+                    </div>
+                    <a class="k-btn k-btn-solid k-btn-block k-order" href="https://wa.me/201288021721" target="_blank" rel="noopener">اطلب على واتساب</a>
+                </div>
+            </article>
+
+            <article class="k-card" data-name="نيون رن">
+                <div class="k-shot">
+                    <img src="p3.jpg" alt="سنيكرز أخضر فسفوري على خلفية خضرا" loading="lazy">
+                    <span class="k-tag">جديد</span>
+                </div>
+                <div class="k-card-body">
+                    <div class="k-card-head"><h3>نيون رن</h3><span class="k-price">1,850 ج</span></div>
+                    <p class="k-card-sub">خفيف للجري والنادي</p>
+                    <div class="k-sizes" role="group" aria-label="المقاسات المتاحة لموديل نيون رن">
+                        <button type="button" class="k-size" data-size="39" aria-pressed="false">39</button>
+                        <button type="button" class="k-size" data-size="40" aria-pressed="false">40</button>
+                        <button type="button" class="k-size" data-size="41" aria-pressed="false">41</button>
+                        <button type="button" class="k-size" data-size="42" aria-pressed="false">42</button>
+                        <button type="button" class="k-size" data-size="43" aria-pressed="false">43</button>
+                        <button type="button" class="k-size" data-size="44" aria-pressed="false">44</button>
+                        <button type="button" class="k-size" data-size="45" aria-pressed="false">45</button>
+                    </div>
+                    <a class="k-btn k-btn-solid k-btn-block k-order" href="https://wa.me/201288021721" target="_blank" rel="noopener">اطلب على واتساب</a>
+                </div>
+            </article>
+
+            <article class="k-card" data-name="رد فاير">
+                <div class="k-shot">
+                    <img src="p4.jpg" alt="سنيكرز أحمر على خلفية حمرا" loading="lazy">
+                </div>
+                <div class="k-card-body">
+                    <div class="k-card-head"><h3>رد فاير</h3><span class="k-price">1,650 ج</span></div>
+                    <p class="k-card-sub">قطعة واحدة في كل مقاس</p>
+                    <div class="k-sizes" role="group" aria-label="المقاسات المتاحة لموديل رد فاير">
+                        <button type="button" class="k-size" data-size="39" aria-pressed="false">39</button>
+                        <button type="button" class="k-size" data-size="40" aria-pressed="false">40</button>
+                        <button type="button" class="k-size" data-size="41" aria-pressed="false">41</button>
+                        <button type="button" class="k-size" data-size="42" aria-pressed="false">42</button>
+                        <button type="button" class="k-size" data-size="43" aria-pressed="false">43</button>
+                        <button type="button" class="k-size" data-size="44" aria-pressed="false">44</button>
+                        <button type="button" class="k-size" data-size="45" aria-pressed="false">45</button>
+                    </div>
+                    <a class="k-btn k-btn-solid k-btn-block k-order" href="https://wa.me/201288021721" target="_blank" rel="noopener">اطلب على واتساب</a>
+                </div>
+            </article>
+
+            <article class="k-card" data-name="أير وايت">
+                <div class="k-shot">
+                    <img src="p5.jpg" alt="فردتين سنيكرز أبيض على أرضية خشب" loading="lazy">
+                </div>
+                <div class="k-card-body">
+                    <div class="k-card-head"><h3>أير وايت</h3><span class="k-price">1,750 ج</span></div>
+                    <p class="k-card-sub">الكلاسيك اللي مبيغلبش</p>
+                    <div class="k-sizes" role="group" aria-label="المقاسات المتاحة لموديل أير وايت">
+                        <button type="button" class="k-size" data-size="39" aria-pressed="false">39</button>
+                        <button type="button" class="k-size" data-size="40" aria-pressed="false">40</button>
+                        <button type="button" class="k-size" data-size="41" aria-pressed="false">41</button>
+                        <button type="button" class="k-size" data-size="42" aria-pressed="false">42</button>
+                        <button type="button" class="k-size" data-size="43" aria-pressed="false">43</button>
+                        <button type="button" class="k-size" data-size="44" aria-pressed="false">44</button>
+                        <button type="button" class="k-size" data-size="45" aria-pressed="false">45</button>
+                    </div>
+                    <a class="k-btn k-btn-solid k-btn-block k-order" href="https://wa.me/201288021721" target="_blank" rel="noopener">اطلب على واتساب</a>
+                </div>
+            </article>
+
+            <article class="k-card" data-name="ملتي كولور">
+                <div class="k-shot">
+                    <img src="p7.jpg" alt="فردتين سنيكرز متعددة الألوان على خلفية بيضا" loading="lazy">
+                </div>
+                <div class="k-card-body">
+                    <div class="k-card-head"><h3>ملتي كولور</h3><span class="k-price">1,350 ج</span></div>
+                    <p class="k-card-sub">ألوان للبنات والشباب</p>
+                    <div class="k-sizes" role="group" aria-label="المقاسات المتاحة لموديل ملتي كولور">
+                        <button type="button" class="k-size" data-size="39" aria-pressed="false">39</button>
+                        <button type="button" class="k-size" data-size="40" aria-pressed="false">40</button>
+                        <button type="button" class="k-size" data-size="41" aria-pressed="false">41</button>
+                        <button type="button" class="k-size" data-size="42" aria-pressed="false">42</button>
+                        <button type="button" class="k-size" data-size="43" aria-pressed="false">43</button>
+                        <button type="button" class="k-size" data-size="44" aria-pressed="false">44</button>
+                        <button type="button" class="k-size" data-size="45" aria-pressed="false">45</button>
+                    </div>
+                    <a class="k-btn k-btn-solid k-btn-block k-order" href="https://wa.me/201288021721" target="_blank" rel="noopener">اطلب على واتساب</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="k-life">
+        <img src="life.jpg" alt="فردتين سنيكرز أبيض في الهوا على خلفية سما" loading="lazy">
+        <div class="k-life-body">
+            <h2>من الشارع للسكن</h2>
+            <p>بننزل موديلات جديدة كل أسبوع، وبنصورها بنفسنا. اللي تشوفه على الصفحة بيكون متاح فعلاً في المخزن.</p>
+        </div>
+    </section>
+
+    <section class="k-sec">
+        <div class="k-sec-head"><h2>إزاي تطلب</h2></div>
+        <ol class="k-steps">
+            <li><b>اختار الموديل والمقاس</b><span>المقاسات المتاحة مكتوبة تحت كل موديل.</span></li>
+            <li><b>اضغط زرار واتساب</b><span>الرسالة بتوصلنا جاهزة باسم الموديل والمقاس.</span></li>
+            <li><b>نأكد ونوصّل</b><span>بنأكد المقاس، والتوصيل داخل كفر الدوار في نفس اليوم.</span></li>
+        </ol>
+    </section>
+
+    <section class="k-contact">
+        <h2>كلمنا</h2>
+        <p class="k-phone"><bdi dir="ltr">012 8802 1721</bdi></p>
+        <p>واتساب أو مكالمة، كل يوم من 12 الظهر لـ 12 بالليل.<br>التوصيل لكل كفر الدوار، والشحن لباقي البحيرة.</p>
+        <a class="k-btn k-btn-solid" href="https://wa.me/201288021721" target="_blank" rel="noopener">افتح واتساب</a>
+    </section>
+
+    <footer class="k-foot">
+        <p class="k-note"><b>نسخة تجريبية.</b> دي صفحة عرض بتوضح شكل المتجر قبل التنفيذ: الصور من Unsplash، والأسعار والمقاسات أمثلة مش حقيقية. زرار الواتساب بيفتح محادثة حقيقية مع صاحب الصفحة.</p>
+        <p class="k-credit">تصميم وإدارة: سعيد متولي — s3doostore.github.io</p>
+    </footer>
+
+</div>
+<script>
+(function () {
+    var PHONE = '201288021721';
+    function waLink(name, size) {
+        var text = 'أهلاً، عايز ' + name + ' مقاس ' + size + ' — من صفحة KICKS';
+        return 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
+    }
+    var cards = document.querySelectorAll('.k-card');
+    for (var i = 0; i < cards.length; i++) {
+        (function (card) {
+            var name = card.getAttribute('data-name');
+            var order = card.querySelector('.k-order');
+            var sizes = card.querySelectorAll('.k-size');
+            for (var j = 0; j < sizes.length; j++) {
+                sizes[j].addEventListener('click', function () {
+                    for (var k = 0; k < sizes.length; k++) {
+                        sizes[k].classList.remove('is-on');
+                        sizes[k].setAttribute('aria-pressed', 'false');
+                    }
+                    this.classList.add('is-on');
+                    this.setAttribute('aria-pressed', 'true');
+                    var size = this.getAttribute('data-size');
+                    order.setAttribute('href', waLink(name, size));
+                    order.textContent = 'اطلب مقاس ' + size + ' على واتساب';
+                });
+            }
+        })(cards[i]);
+    }
+})();
+</script>
+</body>
+</html>
