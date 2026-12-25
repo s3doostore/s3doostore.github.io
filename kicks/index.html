@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KICKS — كوتشي كفر الدوار</title>
-<meta name="description" content="KICKS: موديلات كوتشي في كفر الدوار. اختار مقاسك واطلب أونلاين، الدفع عند الاستلام أو فودافون كاش.">
+<title>KICKS — سنيكرز أونلاين</title>
+<meta name="description" content="KICKS: موديلات سنيكرز جديدة كل أسبوع، شحن لكل محافظات مصر، والدفع عند الاستلام أو فودافون كاش.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
@@ -101,6 +101,15 @@ body { -webkit-text-size-adjust: 100%; }
 .k-life-body { padding: 18px 22px 20px; color: #10202c; background: #fff; border-bottom: 1px solid var(--k-line); }
 .k-life-body h2 { font-size: 24px; }
 .k-life-body p { margin-top: 6px; max-width: 46ch; font-size: 14px; }
+
+/* follow */
+.k-follow-grid { display: grid; gap: 12px; margin-top: 16px; }
+.k-follow-card { display: grid; gap: 2px; padding: 16px; border: 1px solid var(--k-line); border-radius: 16px; background: #fff; }
+.k-follow-card:hover { border-color: var(--k-ink); }
+.k-follow-ic { width: 34px; height: 34px; margin-bottom: 8px; border-radius: 50%; background: var(--k-ink); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; }
+.k-follow-card b { font-size: 15.5px; }
+.k-follow-card span { color: var(--k-muted); font-size: 13px; }
+.k-follow-card em { margin-top: 8px; font-style: normal; font-weight: 800; font-size: 13.5px; color: var(--k-accent); }
 
 /* steps */
 .k-steps { list-style: none; counter-reset: k; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
@@ -211,6 +220,7 @@ body { -webkit-text-size-adjust: 100%; }
     .k-life-body { padding: 24px 34px 26px; }
     .k-contact { padding: 34px 36px; }
     .k-steps { grid-template-columns: repeat(3, 1fr); }
+    .k-follow-grid { grid-template-columns: repeat(2, 1fr); }
     .k-grid { grid-template-columns: repeat(4, 1fr); }
     .k-pdp-shot { margin-inline: 0; border-radius: 18px; overflow: hidden; }
     .k-pdp-shot img { aspect-ratio: 16 / 10; }
@@ -332,8 +342,8 @@ body { -webkit-text-size-adjust: 100%; }
             '<img src="hero.jpg" alt="سنيكرز أبيض بلمسة برتقالي على خلفية فاتحة">' +
             '<span class="k-demo">نسخة تجريبية DEMO</span>' +
             '<div class="k-hero-body">' +
-                '<h1>كوتشي جديد<br>وصل كفر الدوار</h1>' +
-                '<p>موديلات أوريجينال، مقاسات من 36 لـ 45، وتوصيل لكل كفر الدوار والشحن لباقي المحافظات.</p>' +
+                '<h1>كوتشي جديد<br>كل أسبوع</h1>' +
+                '<p>موديلات أوريجينال، مقاسات من 36 لـ 45، وشحن لكل محافظات مصر.</p>' +
                 '<div class="k-cta">' +
                     '<a class="k-btn k-btn-solid" href="#models">شوف الموديلات</a>' +
                     '<a class="k-btn k-btn-ghost" href="' + WA_GENERAL + '" target="_blank" rel="noopener">اسأل على واتساب</a>' +
@@ -357,6 +367,24 @@ body { -webkit-text-size-adjust: 100%; }
             '<div class="k-life-body"><h2>من الشارع للسكن</h2><p>بننزل موديلات جديدة كل أسبوع، وبنصورها بنفسنا. اللي تشوفه على الصفحة بيكون متاح فعلاً في المخزن.</p></div>' +
         '</section>' +
         '<section class="k-sec">' +
+            '<div class="k-sec-head"><h2>تابعنا</h2><p>كل نزلة جديدة بتنزل الأول على الصفحة وعلى تيليجرام.</p></div>' +
+            '<div class="k-follow-grid">' +
+                '<a class="k-follow-card" href="https://www.facebook.com/" target="_blank" rel="noopener">' +
+                    '<span class="k-follow-ic">f</span>' +
+                    '<b>صفحتنا على فيسبوك</b>' +
+                    '<span>تابعنا تشوف كل نزلة جديدة أول ما تنزل، والمقاسات المتاحة.</span>' +
+                    '<em>تابع الصفحة ←</em>' +
+                '</a>' +
+                '<a class="k-follow-card" href="https://t.me/" target="_blank" rel="noopener">' +
+                    '<span class="k-follow-ic">✈</span>' +
+                    '<b>قناة تيليجرام</b>' +
+                    '<span>بننزل فيها الجديد أول بأول، وأي مقاس بيخلص بنقول عليه.</span>' +
+                    '<em>افتح القناة ←</em>' +
+                '</a>' +
+            '</div>' +
+            '<p class="k-hint">نسخة تجريبية: دي أماكن اللينكات. المحل بيحط هنا لينك صفحته على فيسبوك ولينك قناته على تيليجرام.</p>' +
+        '</section>' +
+        '<section class="k-sec">' +
             '<div class="k-sec-head"><h2>إزاي تطلب</h2></div>' +
             '<ol class="k-steps">' +
                 '<li><b>اختار الموديل والمقاس</b><span>كل موديل فيه صفحته وصوره ومقاساته.</span></li>' +
@@ -367,7 +395,7 @@ body { -webkit-text-size-adjust: 100%; }
         '<section class="k-contact">' +
             '<h2>كلمنا</h2>' +
             '<p class="k-phone"><bdi dir="ltr">012 8802 1721</bdi></p>' +
-            '<p>واتساب أو مكالمة، كل يوم من 12 الظهر لـ 12 بالليل.<br>التوصيل لكل كفر الدوار، والشحن لباقي المحافظات.</p>' +
+            '<p>واتساب أو مكالمة، كل يوم من 12 الظهر لـ 12 بالليل.<br>بنشحن لكل محافظات مصر.</p>' +
             '<a class="k-btn k-btn-solid" href="' + WA_GENERAL + '" target="_blank" rel="noopener">افتح واتساب</a>' +
         '</section>' +
         '<footer class="k-foot">' +
@@ -396,7 +424,7 @@ body { -webkit-text-size-adjust: 100%; }
             '<ul class="k-trust">' +
                 '<li>الدفع عند الاستلام متاح</li>' +
                 '<li>استبدال أو تغيير مقاس خلال 3 أيام</li>' +
-                '<li>شحن لكل محافظات مصر، والتوصيل داخل كفر الدوار</li>' +
+                '<li>شحن لكل محافظات مصر</li>' +
             '</ul>' +
             '<div class="k-info">' +
                 '<details open><summary>الوصف</summary><p>' + esc(p.d) + '</p></details>' +
@@ -430,7 +458,7 @@ body { -webkit-text-size-adjust: 100%; }
             '<div class="k-field" id="f-phone"><label for="phone">رقم الموبايل</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx"><span class="k-err">اكتب رقم موبايل مصري صحيح (11 رقم).</span></div>' +
             '<div class="k-two">' +
                 '<div class="k-field" id="f-gov"><label for="gov">المحافظة</label><select id="gov"><option value="">اختار</option>' + GOV.map(function (g) { return '<option>' + g + '</option>'; }).join('') + '</select><span class="k-err">اختار المحافظة.</span></div>' +
-                '<div class="k-field" id="f-area"><label for="area">المنطقة / المدينة</label><input id="area" type="text" placeholder="مثال: كفر الدوار"><span class="k-err">اكتب المنطقة.</span></div>' +
+                '<div class="k-field" id="f-area"><label for="area">المنطقة / المدينة</label><input id="area" type="text" placeholder="مثال: مدينة نصر"><span class="k-err">اكتب المنطقة.</span></div>' +
             '</div>' +
             '<div class="k-field" id="f-addr"><label for="addr">العنوان بالتفصيل</label><textarea id="addr" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea><span class="k-err">اكتب العنوان بالتفصيل.</span></div>' +
             '<div class="k-field"><label>طريقة الدفع</label>' +
