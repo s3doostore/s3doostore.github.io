@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موقع لمحلك — سعيد متولي</title>
+<meta name="description" content="موقع لمحلك على الموبايل، وإدارة صفحتك كل شهر. أسعار واضحة وتفاصيل كاملة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap" rel="stylesheet">
+<style>
+:root { --pad: 20px; }
+html, body { margin: 0; min-height: 100%; background: #fff; }
+body { -webkit-text-size-adjust: 100%; }
+
+.o-page {
+    --o-ink: #1b1a19;
+    --o-muted: #6f6862;
+    --o-line: #e7e2dc;
+    --o-sand: #f5f2ee;
+    --o-accent: #1f6f5c;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 var(--pad) 40px;
+    font-family: "Cairo", system-ui, "Segoe UI", Tahoma, sans-serif;
+    color: var(--o-ink);
+    font-size: 15px;
+    line-height: 1.75;
+}
+.o-page * { box-sizing: border-box; }
+.o-page h1, .o-page h2, .o-page h3 { margin: 0; font-weight: 900; line-height: 1.15; letter-spacing: -0.01em; }
+.o-page p { margin: 0; }
+.o-page a { color: inherit; text-decoration: none; }
+.o-page ul, .o-page ol, .o-page dl { margin: 0; padding: 0; list-style: none; }
+
+.o-mark { display: inline-block; margin-bottom: 14px; padding: 5px 12px; border: 1px solid var(--o-line); border-radius: 999px; font-size: 12px; color: var(--o-muted); }
+.o-hero { padding: 22px 0 26px; border-bottom: 1px solid var(--o-line); }
+.o-hero h1 { font-size: 30px; }
+.o-hero p { margin-top: 12px; color: var(--o-muted); font-size: 15px; max-width: 42ch; }
+.o-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+.o-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 15px; border: 1px solid transparent; }
+.o-page .o-btn-solid { background: var(--o-ink); color: #fff; }
+.o-page .o-btn-solid:hover { background: var(--o-accent); }
+.o-page .o-btn-line { border-color: var(--o-line); background: #fff; color: var(--o-ink); }
+.o-page .o-btn-line:hover { border-color: var(--o-ink); }
+.o-btn-block { width: 100%; margin-top: 16px; }
+
+.o-sec { padding: 30px 0 6px; }
+.o-sec h2 { font-size: 24px; }
+.o-note { margin-top: 6px; color: var(--o-muted); font-size: 13px; }
+
+.o-three { display: grid; gap: 12px; margin-top: 18px; }
+.o-three li { padding: 16px; border: 1px solid var(--o-line); border-radius: 16px; }
+.o-three b { display: block; font-size: 16px; }
+.o-three span { display: block; margin-top: 4px; color: var(--o-muted); font-size: 14px; }
+
+.o-packs { display: grid; gap: 14px; margin-top: 18px; }
+.o-pack { position: relative; padding: 18px 16px 20px; border: 1px solid var(--o-line); border-radius: 18px; background: #fff; }
+.o-pack.is-best { border-color: var(--o-ink); box-shadow: 0 6px 24px rgba(27,26,25,.07); }
+.o-tag { position: absolute; inset-inline-end: 14px; top: 14px; padding: 4px 10px; border-radius: 999px; background: var(--o-accent); color: #fff; font-size: 11px; font-weight: 700; }
+.o-pack h3 { font-size: 19px; }
+.o-price { margin-top: 6px; font-size: 30px; font-weight: 900; color: var(--o-accent); }
+.o-setup { margin-top: 2px; color: var(--o-muted); font-size: 13px; }
+.o-lines { margin-top: 14px; display: grid; gap: 8px; }
+.o-lines li { display: grid; grid-template-columns: 7px 1fr; align-items: baseline; gap: 9px; font-size: 14px; }
+.o-lines li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--o-ink); transform: translateY(-2px); }
+
+.o-plain { display: grid; gap: 8px; margin-top: 14px; }
+.o-plain li { display: grid; grid-template-columns: 7px 1fr; align-items: baseline; gap: 9px; font-size: 14px; color: var(--o-muted); }
+.o-plain li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--o-line); transform: translateY(-2px); }
+
+.o-work { display: grid; gap: 10px; margin-top: 16px; }
+.o-work a { display: block; padding: 14px 16px; border: 1px solid var(--o-line); border-radius: 14px; }
+.o-work a:hover { border-color: var(--o-ink); }
+.o-work b { display: block; font-size: 15px; }
+.o-work span { display: block; margin-top: 2px; color: var(--o-muted); font-size: 13px; }
+
+.o-steps { display: grid; gap: 12px; margin-top: 16px; counter-reset: s; }
+.o-steps li { counter-increment: s; position: relative; padding: 14px 16px; padding-inline-start: 54px; border: 1px solid var(--o-line); border-radius: 14px; }
+.o-steps li::before { content: counter(s); position: absolute; inset-inline-start: 14px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--o-ink); color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.o-steps b { display: block; font-size: 15px; }
+.o-steps span { display: block; color: var(--o-muted); font-size: 13px; }
+
+.o-faq { margin-top: 14px; display: grid; gap: 0; }
+.o-faq > div { padding: 14px 0; border-top: 1px solid var(--o-line); }
+.o-faq dt { font-weight: 700; font-size: 15px; }
+.o-faq dd { margin: 4px 0 0; color: var(--o-muted); font-size: 14px; }
+
+.o-contact { margin: 32px calc(-1 * var(--pad)) 0; padding: 28px 24px; background: var(--o-ink); color: #fff; }
+.o-contact h2 { font-size: 24px; }
+.o-phone { margin-top: 8px; font-size: 30px; font-weight: 900; letter-spacing: .02em; }
+.o-contact p + p { margin-top: 6px; color: rgba(255,255,255,.75); font-size: 14px; }
+.o-page .o-contact .o-btn { margin-top: 18px; background: #fff; color: var(--o-ink); }
+.o-page .o-contact .o-btn:hover { background: var(--o-accent); color: #fff; }
+
+.o-foot { padding: 22px 0 4px; color: var(--o-muted); font-size: 12.5px; }
+
+@media (min-width: 640px) {
+    .o-three { grid-template-columns: repeat(3, 1fr); }
+    .o-packs { grid-template-columns: repeat(2, 1fr); }
+    .o-work { grid-template-columns: repeat(3, 1fr); }
+    .o-hero h1 { font-size: 38px; }
+}
+
+@media (min-width: 768px) {
+    .o-page { --pad: 36px; }
+    .o-contact { padding: 32px 36px; }
+    .o-hero h1 { font-size: 44px; }
+    .o-sec { padding-top: 38px; }
+    .o-sec h2 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<div class="o-page">
+
+    <header class="o-hero">
+        <span class="o-mark">سعيد متولي · كفر الدوار</span>
+        <h1>موقع لمحلك،<br>بيفتح على الموبايل</h1>
+        <p>صفحة واحدة بتصميم خاص بمحلك، كل منتج فيها بزرار واتساب. بتجهز في أيام، والطلب بيوصلك على طول.</p>
+        <div class="o-cta">
+            <a class="o-btn o-btn-solid" href="https://wa.me/201288021721" data-wa="أهلاً، شفت صفحة الخدمة وعايز أعرف تفاصيل عن موقع المحل" target="_blank" rel="noopener">اتكلم معايا على واتساب</a>
+            <a class="o-btn o-btn-line" href="https://s3doostore.github.io/kicks/" target="_blank" rel="noopener">شوف ديمو متجر كوتشيات</a>
+        </div>
+    </header>
+
+    <section class="o-sec">
+        <h2>الموقع</h2>
+        <p class="o-note">السعر مرة واحدة، مش شهري.</p>
+        <div class="o-packs">
+            <article class="o-pack is-best">
+                <span class="o-tag">الأساسي</span>
+                <h3>موقع لمحلك</h3>
+                <p class="o-price">2,500 ج</p>
+                <p class="o-setup">مرة واحدة، ومفيش رسوم شهرية على الموقع</p>
+                <ul class="o-lines">
+                    <li>صفحة واحدة بتصميم خاص بمحلك، مش قالب جاهز</li>
+                    <li>لحد 30 منتج بصورة وسعر</li>
+                    <li>زرار واتساب في كل منتج، وزرار فوق في أول الصفحة</li>
+                    <li>بيفتح على الموبايل في ثانية</li>
+                    <li>لينك تحطه في صفحتك وفي البايو</li>
+                    <li>التسليم في أيام بعد ما تبعتلي الصور والأسعار</li>
+                </ul>
+                <a class="o-btn o-btn-solid o-btn-block" href="https://wa.me/201288021721" data-wa="أهلاً، عايز أعمل موقع لمحلي" target="_blank" rel="noopener">اطلب موقعك</a>
+            </article>
+
+            <article class="o-pack">
+                <h3>إدارة صفحتك</h3>
+                <p class="o-price">900 ج</p>
+                <p class="o-setup">في الشهر، وبتقدر تاخدها لوحدها من غير الموقع</p>
+                <ul class="o-lines">
+                    <li>8 بوستات في الشهر، كتابة وتصميم</li>
+                    <li>2 ريلز قصيرة</li>
+                    <li>الرد على رسائل الصفحة والتعليقات</li>
+                    <li>تحديث الموقع: موديلات وأسعار جديدة</li>
+                </ul>
+                <a class="o-btn o-btn-line o-btn-block" href="https://wa.me/201288021721" data-wa="أهلاً، عايز أعرف تفاصيل إدارة صفحة محلي" target="_blank" rel="noopener">اطلب إدارة الصفحة</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="o-sec">
+        <h2>التحديثات مش خدمة زيادة</h2>
+        <p class="o-note">أي موديل جديد أو سعر بيتغير، بتقولهولي، وبينزل على الموقع والصفحة قبل ما تنزل البوست بتاعه. من غير طلبات زيادة ومن غير باقة تانية.</p>
+    </section>
+
+    <section class="o-sec">
+        <h2>الاستضافة وبعد أول سنة</h2>
+        <p class="o-note">عشان تعرف بالظبط بتدفع إيه.</p>
+        <ul class="o-plain">
+            <li>الاستضافة مجانية: مفيش رسوم شهرية ولا سنوية على الموقع نفسه.</li>
+            <li>مفيش حاجة بتقف بعد سنة. الموقع بيفضل شغال بنفس اللينك.</li>
+            <li>لو حبيت لينك باسم محلك (.com) بيتجدد سنويًا بحوالي 350–400 ج، وده بيتدفع لمزود الدومين مش ليا. مش لازم، واللينك المجاني بيشتغل زي الفل.</li>
+            <li>لو وقفت إدارة الصفحة، الموقع بيفضل زي ما هو، بس مش هيتحدث.</li>
+        </ul>
+    </section>
+
+    <section class="o-sec">
+        <h2>شوف شغلنا</h2>
+        <ul class="o-work">
+            <li><a href="https://s3doostore.github.io/kicks/" target="_blank" rel="noopener"><b>ديمو متجر كوتشيات</b><span>موقع كامل: موديلات، مقاسات، وطلب على واتساب</span></a></li>
+            <li><a href="https://s3doostore.github.io" target="_blank" rel="noopener"><b>متجر S3DOO</b><span>متجري: إكسسوارات موبايل، أسعار وسلة وطلب على واتساب</span></a></li>
+            <li><a href="https://s3doostore.github.io/nour-style/" target="_blank" rel="noopener"><b>نور ستايل</b><span>صفحة محل عبايات (نسخة تجريبية)</span></a></li>
+        </ul>
+    </section>
+
+    <section class="o-sec">
+        <h2>إزاي بنبدأ</h2>
+        <ol class="o-steps">
+            <li><b>تبعت رسالة واتساب</b><span>كلمة واحدة كفاية، وأنا أرد عليك.</span></li>
+            <li><b>نتكلم نص ساعة</b><span>نشوف محلك محتاج إيه، ونظبط السعر.</span></li>
+            <li><b>تبعت الصور والأسعار</b><span>وأنا أطلعلك الموقع والصفحة.</span></li>
+        </ol>
+    </section>
+
+    <section class="o-sec">
+        <h2>أسئلة سريعة</h2>
+        <dl class="o-faq">
+            <div><dt>الموقع بياخد وقت قد إيه؟</dt><dd>صفحة زي الديمو بتخلص في أيام بعد ما توصلني صور المنتجات والأسعار، مش شهور.</dd></div>
+            <div><dt>لازم آخد الاتنين مع بعض؟</dt><dd>لأ. تقدر تاخد الموقع بس، أو إدارة الصفحة بس، أو الاتنين.</dd></div>
+            <div><dt>مين بيكتب البوستات؟</dt><dd>أنا. بتبعتلي عروضك وصورك، وأنا أكتب وأنشر.</dd></div>
+            <div><dt>الإعلانات المدفوعة ضمن الباقة؟</dt><dd>لأ. لو عايز إعلان مدفوع، ميزانيته عليك وأنا أظبطه وأتابعه.</dd></div>
+            <div><dt>فيه عقد أو التزام؟</dt><dd>لأ. إدارة الصفحة شهرية، وبتكمل طول ما انت عايز.</dd></div>
+            <div><dt>محل كبير أو فرعين؟</dt><dd>بنظبط سعر مختلف حسب الشغل، نتكلم فيه الأول.</dd></div>
+        </dl>
+    </section>
+
+    <section class="o-contact">
+        <h2>كلمني</h2>
+        <p class="o-phone"><bdi dir="ltr">012 8802 1721</bdi></p>
+        <p>واتساب أو مكالمة، من 12 الظهر لـ 12 بالليل.</p>
+        <a class="o-btn o-btn-solid" href="https://wa.me/201288021721" data-wa="أهلاً، شفت صفحة الخدمة وعايز أعرف تفاصيل" target="_blank" rel="noopener">افتح واتساب</a>
+    </section>
+
+    <footer class="o-foot">
+        <p>سعيد متولي — كفر الدوار · آخر تحديث 25 ديسمبر 2026. الديمو نسخة تجريبية بتوضح شكل الشغل.</p>
+    </footer>
+
+</div>
+<script>
+(function () {
+    var links = document.querySelectorAll('[data-wa]');
+    for (var i = 0; i < links.length; i++) {
+        links[i].setAttribute('href', 'https://wa.me/201288021721?text=' + encodeURIComponent(links[i].getAttribute('data-wa')));
+    }
+})();
+</script>
+</body>
+</html>
