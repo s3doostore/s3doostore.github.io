@@ -530,6 +530,14 @@ body { -webkit-text-size-adjust: 100%; }
             cardfields.classList.toggle('is-on', e.target.value === 'فيزا');
         });
         function bad(id, is) { document.getElementById(id).classList.toggle('is-bad', is); }
+        form.addEventListener('input', function (e) {
+            var f = e.target.closest('.k-field');
+            if (f) f.classList.remove('is-bad');
+        });
+        form.addEventListener('change', function (e) {
+            var f = e.target.closest('.k-field');
+            if (f) f.classList.remove('is-bad');
+        });
         form.addEventListener('submit', function (e) {
             e.preventDefault();
             var name = document.getElementById('name').value.trim();
